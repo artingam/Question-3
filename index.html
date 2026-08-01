@@ -171,8 +171,8 @@
     <div class="step active" id="step0">
       <div class="eyebrow">قبل از شروع</div>
       <h1>یه معرفی کوچیک 😊</h1>
-      <div class="sub">با تلگرامت وارد شو تا بریم سراغ سوال اصلی</div>
-      <div id="telegram-login" style="display:flex; justify-content:center; margin-top:10px;"></div>
+      <div class="sub">بزن روی دکمه، تو تلگرام «Start» رو بزن، بعد برگرد اینجا</div>
+      <button class="primary" id="tgStartBtn">شروع با تلگرام</button>
     </div>
 
     <!-- STEP 1 -->
@@ -269,24 +269,11 @@
   let userName = '';
   let userTgId = '';
 
-  window.onTelegramAuth = function(user){
-    userName = user.username ? ('@' + user.username) : (user.first_name + (user.last_name ? ' ' + user.last_name : ''));
-    userTgId = user.id;
-    sendTelegram(`${userName} (id: ${userTgId}) وارد شد و داره جواب میده... 👀`);
+  document.getElementById('tgStartBtn').addEventListener('click', ()=>{
+    window.open('https://t.me/Artin_invite_bot?start=invite', '_blank');
+    sendTelegram('یکی دکمه‌ی شروع رو زد و رفت سراغ استارت کردن ربات... 👀 (هویتش رو تو پیام /start همینجا ببین)');
     goTo('step1');
-  };
-
-  (function(){
-    const s = document.createElement('script');
-    s.src = 'https://telegram.org/js/telegram-widget.js?22';
-    s.async = true;
-    s.setAttribute('data-telegram-login', 'Artin_invite_bot');
-    s.setAttribute('data-size', 'large');
-    s.setAttribute('data-radius', '14');
-    s.setAttribute('data-onauth', 'onTelegramAuth(user)');
-    s.setAttribute('data-request-access', 'write');
-    document.getElementById('telegram-login').appendChild(s);
-  })();
+  });
 
   // STEP 1: dodging "no" button
   const noBtn = document.getElementById('noBtn');
@@ -442,7 +429,6 @@
     goTo('step4');
 
     const msg = `جواب دعوت اومد 💌
-اسم: ${userName} (id: ${userTgId})
 تاریخ: ${dateStr}
 ساعت: ${timeInput.value}
 غذا: ${chosenFood}
